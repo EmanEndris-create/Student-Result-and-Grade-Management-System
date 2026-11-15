@@ -11,7 +11,12 @@
 
 **Document Control**
 
-![1794722029303](image/Functional_Requirement/1794722029303.png)
+| Item | Description |
+|---|---|
+| Document title | Functional Requirements Specification – Student Result and Grade Management System |
+| Course | SEng5331 – Software Engineering Tools and Practice |
+| Primary purpose | Define the system's user-visible functions in a clear, testable form. |
+| Intended readers | Project group members, course instructor, and stakeholders reviewing the proposed system. |
 
 #### **Contents**
 
@@ -88,10 +93,15 @@ The system manages the workflow from course registration through grade publicati
 
 An actor is a person or external system that interacts with the system to achieve a goal. The four primary actors below are taken directly from the group's project proposal.
 
-![1794723447996](image/Functional_Requirement/1794723447996.png)
+| Actor | Main goals and responsibilities | Access boundary |
+|---|---|---|
+| Student | Register for courses; view published grades, GPA/CGPA, and transcript; submit and track a re-evaluation request. | May access only their own academic record and permitted registration functions. |
+| Instructor | View assigned course offerings and enrolled students; enter, validate, and submit grades for assigned courses. | May manage grades only for course offerings assigned to that instructor and while grade entry is open. |
+| Registrar | Manage course offerings; review grade submissions; approve and publish official results; generate official academic records. | May manage academic records and result publication according to registrar permissions. |
+| Department Head | Monitor departmental academic performance; review re-evaluation requests and record decisions. | May view authorized departmental summaries and decide re-evaluation requests. |
 
 
-##### **3.1 Acter interaction**
+##### **3.1 Actor interaction**
 
 · Student ↔ System: login, course registration, view published results, request re-evaluation, view reports/transcript.
 
