@@ -40,25 +40,24 @@ The proposal identifies manual, paper-based result handling as a source of calcu
 
 The requirements specify what the system shall do, not the internal Java classes, database schema, screen layout, or implementation algorithms. Those design decisions will be developed in later project phases. Any academic rule not supplied in the proposal such as the exact grading scale or maximum credit load is deliberately left configurable or marked for confirmation rather than invented.
 
-
-2. System Scope and Boundaries
-   2.1 In-scope capabilities
-   Authenticate system users and enforce role-based access for Student, Instructor, Registrar, and Department Head.
-   Maintain the academic information needed to identify students, courses, course offerings, instructors, and semesters.
-   Allow eligible students to register for available course offerings and validate the permitted credit load.
-   Allow instructors to enter, validate, and submit grades for students in courses assigned to them.
-   Allow the registrar to review submitted grades, return invalid or incomplete submissions for correction, approve results, and publish official results.
-   Calculate semester GPA and cumulative GPA (CGPA) using the grading scale and credit information configured for the relevant academic period.
-   Allow students to view published grades, GPA/CGPA, grade reports, and available transcript information.
-   Allow students to submit re-evaluation requests and allow the department head to review and decide on those requests.
-   Generate printable grade reports and transcripts for authorized users.
-   Allow authorized academic administrators to maintain course offerings and the academic configuration required by the above processes.
-   2.2 Out-of-scope for the initial version
-   Online tuition payment, scholarship processing, dormitory management, library services, and other student-service modules.
-   Learning management functions such as uploading lecture notes, assignments, or conducting online examinations.
-   Automatic prediction of future student performance using data mining or artificial intelligence. Such analysis appears in related research but is not included in the group's approved project proposal.
-   Attendance tracking as a separate module. It is mentioned in one reference paper, but it is not listed in the group's project proposal or main functionalities.
-   Direct integration with an external national student information system or payment gateway.
-   Mobile applications and public web access. These may be considered future extensions, not required initial functions.
-   2.3 System boundary
-   The system manages the workflow from course registration through grade publication and academic reporting. It relies on authorized users to provide accurate student, course, offering, enrollment, and assessment data. The system calculates results from approved grading rules; it does not independently determine university academic policy.
+2 , System Scope and Boundaries
+2.1 In-scope capabilities
+Authenticate system users and enforce role-based access for Student, Instructor, Registrar, and Department Head.
+Maintain the academic information needed to identify students, courses, course offerings, instructors, and semesters.
+Allow eligible students to register for available course offerings and validate the permitted credit load.
+Allow instructors to enter, validate, and submit grades for students in courses assigned to them.
+Allow the registrar to review submitted grades, return invalid or incomplete submissions for correction, approve results, and publish official results.
+Calculate semester GPA and cumulative GPA (CGPA) using the grading scale and credit information configured for the relevant academic period.
+Allow students to view published grades, GPA/CGPA, grade reports, and available transcript information.
+Allow students to submit re-evaluation requests and allow the department head to review and decide on those requests.
+Generate printable grade reports and transcripts for authorized users.
+Allow authorized academic administrators to maintain course offerings and the academic configuration required by the above processes.
+2.2 Out-of-scope for the initial version
+Online tuition payment, scholarship processing, dormitory management, library services, and other student-service modules.
+Learning management functions such as uploading lecture notes, assignments, or conducting online examinations.
+Automatic prediction of future student performance using data mining or artificial intelligence. Such analysis appears in related research but is not included in the group's approved project proposal.
+Attendance tracking as a separate module. It is mentioned in one reference paper, but it is not listed in the group's project proposal or main functionalities.
+Direct integration with an external national student information system or payment gateway.
+Mobile applications and public web access. These may be considered future extensions, not required initial functions.
+2.3 System boundary
+The system manages the workflow from course registration through grade publication and academic reporting. It relies on authorized users to provide accurate student, course, offering, enrollment, and assessment data. The system calculates results from approved grading rules; it does not independently determine university academic policy.
