@@ -136,3 +136,7 @@ The following user stories express requirements from each actor's perspective. E
 | US-17 | Student         | View the status and outcome of my re-evaluation request | I know whether the request is pending, approved, or rejected.             |
 | US-18 | Department Head | View departmental academic performance summaries        | I can monitor student and course performance.                             |
 
+# 5. Functional Requirements
+
+The word "shall" indicates a mandatory system capability. Each requirement is independently identifiable and should be testable. Unless a requirement states otherwise, the function is available only after successful login and only to an actor with the appropriate permission.
+
