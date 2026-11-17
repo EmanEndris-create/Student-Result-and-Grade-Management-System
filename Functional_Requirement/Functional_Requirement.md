@@ -136,3 +136,24 @@ The following user stories express requirements from each actor's perspective. E
 | US-17 | Student         | View the status and outcome of my re-evaluation request | I know whether the request is pending, approved, or rejected.             |
 | US-18 | Department Head | View departmental academic performance summaries        | I can monitor student and course performance.                             |
 
+# 5. Functional Requirements
+
+The word "shall" indicates a mandatory system capability. Each requirement is independently identifiable and should be testable. Unless a requirement states otherwise, the function is available only after successful login and only to an actor with the appropriate permission.
+
+
+| ID | Requirement Area | Functional Requirement Statement | Actor | Story |
+|---|---|---|---|---|
+| FR-01 | User authentication | The system shall allow a registered user to log in using valid credentials. | All actors | US-01 |
+| FR-02 | Authentication validation | The system shall reject invalid login credentials and display a clear, non-revealing error message. | All actors | US-01 |
+| FR-03 | Role identification | The system shall identify the authenticated user's role and provide the corresponding role-specific functions. | All actors | US-01 |
+| FR-04 | Access control | The system shall prevent a user from viewing or modifying functions and records outside that user's assigned permissions. | All actors | US-01–US-18 |
+| FR-05 | Logout | The system shall allow an authenticated user to end the active session. | All actors | US-01 |
+| FR-06 | Student record retrieval | The system shall allow a student to view their own academic profile and registered-course information. | Student | US-02 |
+| FR-07 | Course offering management | The system shall allow the registrar to create, view, update, and deactivate course offerings for an academic semester. | Registrar | US-03 |
+| FR-08 | Offering details | The system shall store and display the course code, course title, credit value, semester, academic year, assigned instructor, and registration status for each offering. | Registrar | US-03 |
+| FR-09 | Available course listing | The system shall show students the course offerings open for registration in the relevant semester. | Student | US-04 |
+| FR-10 | Course registration | The system shall allow a student to register for one or more available course offerings. | Student | US-04 |
+| FR-11 | Registration validation | The system shall prevent registration in a course offering that is closed, inactive, or otherwise not available to the student. | Student | US-04 |
+| FR-12 | Credit-load validation | The system shall calculate the total registered credits and prevent a registration action that exceeds the maximum credit load configured for the applicable academic period. | Student | US-05 |
+| FR-13 | Duplicate registration prevention | The system shall prevent the same student from registering more than once in the same course offering. | Student | US-04 |
+| FR-14 | Registration summary | The system shall display the student's registered course list and total credit load after registration changes. | Student | US-05 |
