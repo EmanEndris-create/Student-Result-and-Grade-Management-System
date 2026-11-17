@@ -110,3 +110,29 @@ An actor is a person or external system that interacts with the system to achiev
 · Registrar ↔ System: login, manage course offerings, review submissions, approve/return grades, publish results, generate official reports.
 
 · Department Head ↔ System: login, monitor performance summaries, review re-evaluation requests, approve or reject requests.
+
+# 4. User Stories
+
+The following user stories express requirements from each actor's perspective. Each story has an identifier that can be referenced in the functional requirement list and UML models.
+
+| ID    | Actor           | I want to...                                            | So that...                                                                |
+| ----- | --------------- | ------------------------------------------------------- | ------------------------------------------------------------------------- |
+| US-01 | User            | Log in using my authorized account                      | I can access functions permitted for my role.                             |
+| US-02 | Student         | View my academic profile                                | I can confirm my identity and academic information.                       |
+| US-03 | Registrar       | Create and maintain course offerings for a semester     | Students can register and instructors can manage assigned classes.        |
+| US-04 | Student         | See available course offerings and register             | I can enroll in courses for the semester.                                 |
+| US-05 | Student         | See my registered courses and total credit load         | I can confirm that my registration is correct and within policy.          |
+| US-06 | Instructor      | View the course offerings assigned to me                | I can work only with my authorized classes.                               |
+| US-07 | Instructor      | Enter marks/grades for enrolled students                | Each student's assessment result is recorded.                             |
+| US-08 | Instructor      | Validate and submit a completed grade sheet             | The registrar can review the submitted results.                           |
+| US-09 | Registrar       | Review submitted grade sheets                           | I can identify missing, invalid, or inconsistent entries before approval. |
+| US-10 | Registrar       | Return a grade sheet for correction                     | The instructor can fix identified issues before publication.              |
+| US-11 | Registrar       | Approve and publish results                             | Students can access official results.                                     |
+| US-12 | Student         | View my published course grades                         | I can understand my academic performance.                                 |
+| US-13 | Student         | View my semester GPA and cumulative GPA                 | I can monitor my academic standing.                                       |
+| US-14 | Student         | Generate or print my grade report/transcript            | I can keep an official or personal record of my results.                  |
+| US-15 | Student         | Request re-evaluation of a published grade              | I can ask the department to review a result I believe is incorrect.       |
+| US-16 | Department Head | Review a re-evaluation request and record a decision    | The request is handled through a traceable process.                       |
+| US-17 | Student         | View the status and outcome of my re-evaluation request | I know whether the request is pending, approved, or rejected.             |
+| US-18 | Department Head | View departmental academic performance summaries        | I can monitor student and course performance.                             |
+
