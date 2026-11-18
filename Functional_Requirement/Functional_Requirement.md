@@ -157,3 +157,10 @@ The word "shall" indicates a mandatory system capability. Each requirement is in
 | FR-12 | Credit-load validation | The system shall calculate the total registered credits and prevent a registration action that exceeds the maximum credit load configured for the applicable academic period. | Student | US-05 |
 | FR-13 | Duplicate registration prevention | The system shall prevent the same student from registering more than once in the same course offering. | Student | US-04 |
 | FR-14 | Registration summary | The system shall display the student's registered course list and total credit load after registration changes. | Student | US-05 |
+| FR-15 | Assigned course list | The system shall allow an instructor to view only the course offerings assigned to that instructor. | Instructor | US-06 |
+| FR-16 | Enrolled student list | The system shall display the students registered in an instructor's selected course offering. | Instructor | US-06 |
+| FR-17 | Grade entry | The system shall allow an instructor to enter assessment marks or final grades for students enrolled in an assigned course offering. | Instructor | US-07 |
+| FR-18 | Grade validation | The system shall validate entered marks/grades against the configured grading rules and reject values outside the permitted range or format. | Instructor | US-07 |
+| FR-19 | Grade completeness check | The system shall identify enrolled students whose required grade information has not been entered before submission. | Instructor | US-08 |
+| FR-20 | Grade sheet submission | The system shall allow an instructor to submit a completed grade sheet for registrar review. | Instructor | US-08 |
+| FR-21 | Submission status | The system shall record and display the grade sheet status, such as Draft, Submitted, Returned for Correction, Approved, or Published. | Instructor, Registrar | US-08–US-11 |
