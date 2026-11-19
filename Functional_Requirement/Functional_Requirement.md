@@ -164,3 +164,13 @@ The word "shall" indicates a mandatory system capability. Each requirement is in
 | FR-19 | Grade completeness check | The system shall identify enrolled students whose required grade information has not been entered before submission. | Instructor | US-08 |
 | FR-20 | Grade sheet submission | The system shall allow an instructor to submit a completed grade sheet for registrar review. | Instructor | US-08 |
 | FR-21 | Submission status | The system shall record and display the grade sheet status, such as Draft, Submitted, Returned for Correction, Approved, or Published. | Instructor, Registrar | US-08–US-11 |
+| FR-22 | Registrar review | The system shall allow the registrar to view submitted grade sheets and their student-level grade entries. | Registrar | US-09 |
+| FR-23 | Grade sheet return | The system shall allow the registrar to return a submission to the responsible instructor with a recorded reason for correction. | Registrar | US-10 |
+| FR-24 | Grade approval | The system shall allow the registrar to approve a grade sheet after the required review and validation are completed. | Registrar | US-11 |
+| FR-25 | Result publication | The system shall allow the registrar to publish approved results for the relevant course offering or semester. | Registrar | US-11 |
+| FR-26 | Publication control | The system shall not make an unapproved or returned grade sheet visible to students as an official result. | Registrar | US-11 |
+| FR-27 | Published grade viewing | The system shall allow a student to view grades only for their own course registrations and only after the results have been published. | Student | US-12 |
+| FR-28 | Grade-point mapping | The system shall map a published course grade to its corresponding grade point using the grading scale configured by the authorized institution. | System / Registrar configuration | US-13 |
+| FR-29 | Semester GPA calculation | The system shall calculate a student's semester GPA using the applicable course credit values and grade points for that semester. | System | US-13 |
+| FR-30 | CGPA calculation | The system shall calculate a student's cumulative GPA using the applicable completed course records and the institution's approved CGPA policy. | System | US-13 |
+| FR-31 | GPA display | The system shall display semester GPA and CGPA with the academic period to which each value applies. | Student | US-13 |
