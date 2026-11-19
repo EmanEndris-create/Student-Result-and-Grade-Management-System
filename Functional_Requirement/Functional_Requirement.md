@@ -174,3 +174,15 @@ The word "shall" indicates a mandatory system capability. Each requirement is in
 | FR-29 | Semester GPA calculation | The system shall calculate a student's semester GPA using the applicable course credit values and grade points for that semester. | System | US-13 |
 | FR-30 | CGPA calculation | The system shall calculate a student's cumulative GPA using the applicable completed course records and the institution's approved CGPA policy. | System | US-13 |
 | FR-31 | GPA display | The system shall display semester GPA and CGPA with the academic period to which each value applies. | Student | US-13 |
+| FR-32 | Grade report generation | The system shall generate a grade report for a student containing the relevant course, credit, grade, grade-point, and GPA information available for the selected period. | Student, Registrar | US-14 |
+| FR-33 | Transcript generation | The system shall generate a transcript containing the student's available published academic results across applicable semesters. | Student, Registrar | US-14 |
+| FR-34 | Printable output | The system shall provide grade reports and transcripts in a print-friendly format. | Student, Registrar | US-14 |
+| FR-35 | Re-evaluation request | The system shall allow a student to submit a re-evaluation request for an eligible published course result. | Student | US-15 |
+| FR-36 | Request reason | The system shall require the student to provide the course/result concerned and a reason for requesting re-evaluation. | Student | US-15 |
+| FR-37 | Request tracking | The system shall assign a unique reference and status to each re-evaluation request. | Student, Department Head | US-15–US-17 |
+| FR-38 | Request review | The system shall allow the department head to view submitted re-evaluation requests and their supporting details. | Department Head | US-16 |
+| FR-39 | Request decision | The system shall allow the department head to approve or reject a re-evaluation request and record the decision and explanation. | Department Head | US-16 |
+| FR-40 | Request outcome visibility | The system shall allow the student to view the status and recorded outcome of their own re-evaluation request. | Student | US-17 |
+| FR-41 | Academic performance monitoring | The system shall allow the department head to view academic performance summaries for authorized departmental courses and semesters. | Department Head | US-18 |
+| FR-42 | Record consistency | The system shall maintain consistent links between students, course offerings, registrations, grade records, and published reports. | System | US-02–US-18 |
+| FR-43 | Change traceability | The system shall retain the status and relevant history of grade submission, approval, publication, and re-evaluation decisions for accountability. | Registrar, Department Head | US-08–US-17 |
