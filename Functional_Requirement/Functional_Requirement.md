@@ -229,3 +229,16 @@ The following use cases provide the main behavioral descriptions for the system.
 | **Alternative flow** | A1. Instructor attempts to access a course not assigned to them: system denies access.<br><br>A2. A grade is outside the permitted range or format: system highlights the entry and requests correction.<br><br>A3. Required grades are missing: system prevents submission and identifies missing records.<br><br>A4. A technical failure occurs: system reports that submission was not completed and must not show a false Submitted status. |
 | **Postconditions** | A complete submission is stored with Submitted status, or the grade sheet remains unsubmitted for correction. |
 | **Related requirements** | FR-15 to FR-21 |
+
+### UC-04: Review, Approve, and Publish Results
+
+| Field | Specification |
+|---|---|
+| **Primary actor** | Registrar |
+| **Goal** | Check submitted grade sheets, approve valid results, and publish official results. |
+| **Preconditions** | Registrar is authenticated; at least one instructor grade sheet has been submitted. |
+| **Trigger** | Registrar opens the pending grade-submission queue. |
+| **Main flow** | 1. System lists submitted grade sheets.<br>2. Registrar selects a submission.<br>3. System displays course, semester, instructor, enrolled students, and entered grades.<br>4. Registrar checks completeness and validity.<br>5. If corrections are required, registrar returns the sheet with a reason.<br>6. If acceptable, registrar approves the sheet.<br>7. Registrar initiates publication.<br>8. System changes the result status to Published and makes it visible to the relevant students. |
+| **Alternative flow** | A1. Missing or invalid data is found: registrar returns the sheet with a reason; instructor must correct and resubmit.<br><br>A2. The submission is already published: system prevents duplicate publication.<br><br>A3. Registrar lacks permission: system denies the action.<br><br>A4. Publication fails: system retains the non-published state and informs the registrar. |
+| **Postconditions** | The grade sheet is either returned for correction, approved but not yet published, or published as an official result. |
+| **Related requirements** | FR-21 to FR-27, FR-43 |
