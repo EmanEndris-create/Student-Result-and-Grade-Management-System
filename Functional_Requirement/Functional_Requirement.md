@@ -174,3 +174,45 @@ The word "shall" indicates a mandatory system capability. Each requirement is in
 | FR-29 | Semester GPA calculation | The system shall calculate a student's semester GPA using the applicable course credit values and grade points for that semester. | System | US-13 |
 | FR-30 | CGPA calculation | The system shall calculate a student's cumulative GPA using the applicable completed course records and the institution's approved CGPA policy. | System | US-13 |
 | FR-31 | GPA display | The system shall display semester GPA and CGPA with the academic period to which each value applies. | Student | US-13 |
+| FR-32 | Grade report generation | The system shall generate a grade report for a student containing the relevant course, credit, grade, grade-point, and GPA information available for the selected period. | Student, Registrar | US-14 |
+| FR-33 | Transcript generation | The system shall generate a transcript containing the student's available published academic results across applicable semesters. | Student, Registrar | US-14 |
+| FR-34 | Printable output | The system shall provide grade reports and transcripts in a print-friendly format. | Student, Registrar | US-14 |
+| FR-35 | Re-evaluation request | The system shall allow a student to submit a re-evaluation request for an eligible published course result. | Student | US-15 |
+| FR-36 | Request reason | The system shall require the student to provide the course/result concerned and a reason for requesting re-evaluation. | Student | US-15 |
+| FR-37 | Request tracking | The system shall assign a unique reference and status to each re-evaluation request. | Student, Department Head | US-15–US-17 |
+| FR-38 | Request review | The system shall allow the department head to view submitted re-evaluation requests and their supporting details. | Department Head | US-16 |
+| FR-39 | Request decision | The system shall allow the department head to approve or reject a re-evaluation request and record the decision and explanation. | Department Head | US-16 |
+| FR-40 | Request outcome visibility | The system shall allow the student to view the status and recorded outcome of their own re-evaluation request. | Student | US-17 |
+| FR-41 | Academic performance monitoring | The system shall allow the department head to view academic performance summaries for authorized departmental courses and semesters. | Department Head | US-18 |
+| FR-42 | Record consistency | The system shall maintain consistent links between students, course offerings, registrations, grade records, and published reports. | System | US-02–US-18 |
+| FR-43 | Change traceability | The system shall retain the status and relevant history of grade submission, approval, publication, and re-evaluation decisions for accountability. | Registrar, Department Head | US-08–US-17 |
+
+# 6. Detailed Use Case Specifications
+
+The following use cases provide the main behavioral descriptions for the system. They are suitable candidates for the complete use-case diagram. The group should select three or four high-value use cases for the required activity and sequence diagrams.
+
+### UC-01: Authenticate User
+
+| Field | Specification |
+|---|---|
+| **Primary actor** | Student, Instructor, Registrar, Department Head |
+| **Goal** | Enter the system and access functions allowed for the user's role. |
+| **Preconditions** | The user has an active account; the system is available. |
+| **Trigger** | The user opens the login function and submits credentials. |
+| **Main flow** | 1. System displays the login form.<br>2. User enters username and password.<br>3. System validates the credentials.<br>4. System identifies the user's role.<br>5. System opens the relevant dashboard. |
+| **Alternative flow** | A1. If credentials are invalid, the system rejects the attempt and displays an error.<br>A2. If the account is inactive or access is blocked, the system denies access and informs the user. |
+| **Postconditions** | A valid user has an authenticated session; an invalid user remains unauthenticated. |
+| **Related requirements** | FR-01 to FR-05 |
+
+### UC-02: Register for Courses
+
+| Field | Specification |
+|---|---|
+| **Primary actor** | Student |
+| **Goal** | Register for available course offerings in the current semester. |
+| **Preconditions** | Student is authenticated; registration period is open; course offerings are available. |
+| **Trigger** | Student selects Course Registration. |
+| **Main flow** | 1. System lists available offerings.<br>2. Student selects desired courses.<br>3. System checks offering availability and duplicate enrollment.<br>4. System calculates the total credit load including the selected courses.<br>5. System compares the total with the configured maximum.<br>6. If valid, system saves the registration.<br>7. System displays the registered courses and total credits. |
+| **Alternative flow** | A1. An offering is closed or inactive: system rejects that selection and explains why.<br>A2. Student is already registered: system prevents duplicate registration.<br>A3. Credit load exceeds the configured maximum: system rejects the change and displays the permitted limit and current total.<br>A4. Registration period is closed: system does not accept registration. |
+| **Postconditions** | Successful registrations are saved and visible in the student's registration summary; rejected selections do not change the registration. |
+| **Related requirements** | FR-09 to FR-14 |
