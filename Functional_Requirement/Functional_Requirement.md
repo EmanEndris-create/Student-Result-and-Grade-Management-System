@@ -242,3 +242,16 @@ The following use cases provide the main behavioral descriptions for the system.
 | **Alternative flow** | A1. Missing or invalid data is found: registrar returns the sheet with a reason; instructor must correct and resubmit.<br><br>A2. The submission is already published: system prevents duplicate publication.<br><br>A3. Registrar lacks permission: system denies the action.<br><br>A4. Publication fails: system retains the non-published state and informs the registrar. |
 | **Postconditions** | The grade sheet is either returned for correction, approved but not yet published, or published as an official result. |
 | **Related requirements** | FR-21 to FR-27, FR-43 |
+
+### UC-05: Calculate and View GPA/CGPA
+
+| Field | Specification |
+|---|---|
+| **Primary actor** | Student (calculation is performed by the system) |
+| **Goal** | View semester GPA and cumulative GPA calculated from published academic results. |
+| **Preconditions** | Student is authenticated; relevant results have been published; grading scale and credit values are configured. |
+| **Trigger** | Student opens Academic Results or GPA Summary. |
+| **Main flow** | 1. Student selects a semester or cumulative summary.<br>2. System retrieves the student's published course results and credit values.<br>3. System maps grades to grade points using the configured scale.<br>4. System calculates semester GPA and/or CGPA according to the approved institutional formula.<br>5. System displays the values and the academic period covered. |
+| **Alternative flow** | A1. No published results exist for the selected period: system explains that no GPA is available yet.<br><br>A2. A required grade-point mapping or credit value is missing: system does not produce a misleading GPA and flags the record for authorized correction. |
+| **Postconditions** | The student sees a calculated GPA/CGPA based on available eligible published records. |
+| **Related requirements** | FR-27 to FR-31 |
