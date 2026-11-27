@@ -216,3 +216,42 @@ The following use cases provide the main behavioral descriptions for the system.
 | **Alternative flow** | A1. An offering is closed or inactive: system rejects that selection and explains why.<br>A2. Student is already registered: system prevents duplicate registration.<br>A3. Credit load exceeds the configured maximum: system rejects the change and displays the permitted limit and current total.<br>A4. Registration period is closed: system does not accept registration. |
 | **Postconditions** | Successful registrations are saved and visible in the student's registration summary; rejected selections do not change the registration. |
 | **Related requirements** | FR-09 to FR-14 |
+
+### UC-03: Enter and Submit Grades
+
+| Field | Specification |
+|---|---|
+| **Primary actor** | Instructor |
+| **Goal** | Record grades for students enrolled in an assigned course and submit the grade sheet. |
+| **Preconditions** | Instructor is authenticated; course offering is assigned to the instructor; grade-entry period is open. |
+| **Trigger** | Instructor opens a selected assigned course offering. |
+| **Main flow** | 1. System displays the enrolled student list.<br>2. Instructor enters the required marks/grades.<br>3. System validates each value against configured rules.<br>4. System identifies missing required entries.<br>5. Instructor corrects invalid or missing entries.<br>6. Instructor submits the completed grade sheet.<br>7. System records the submission and changes its status to Submitted.<br>8. System makes the submission available to the registrar for review. |
+| **Alternative flow** | A1. Instructor attempts to access a course not assigned to them: system denies access.<br><br>A2. A grade is outside the permitted range or format: system highlights the entry and requests correction.<br><br>A3. Required grades are missing: system prevents submission and identifies missing records.<br><br>A4. A technical failure occurs: system reports that submission was not completed and must not show a false Submitted status. |
+| **Postconditions** | A complete submission is stored with Submitted status, or the grade sheet remains unsubmitted for correction. |
+| **Related requirements** | FR-15 to FR-21 |
+
+### UC-04: Review, Approve, and Publish Results
+
+| Field | Specification |
+|---|---|
+| **Primary actor** | Registrar |
+| **Goal** | Check submitted grade sheets, approve valid results, and publish official results. |
+| **Preconditions** | Registrar is authenticated; at least one instructor grade sheet has been submitted. |
+| **Trigger** | Registrar opens the pending grade-submission queue. |
+| **Main flow** | 1. System lists submitted grade sheets.<br>2. Registrar selects a submission.<br>3. System displays course, semester, instructor, enrolled students, and entered grades.<br>4. Registrar checks completeness and validity.<br>5. If corrections are required, registrar returns the sheet with a reason.<br>6. If acceptable, registrar approves the sheet.<br>7. Registrar initiates publication.<br>8. System changes the result status to Published and makes it visible to the relevant students. |
+| **Alternative flow** | A1. Missing or invalid data is found: registrar returns the sheet with a reason; instructor must correct and resubmit.<br><br>A2. The submission is already published: system prevents duplicate publication.<br><br>A3. Registrar lacks permission: system denies the action.<br><br>A4. Publication fails: system retains the non-published state and informs the registrar. |
+| **Postconditions** | The grade sheet is either returned for correction, approved but not yet published, or published as an official result. |
+| **Related requirements** | FR-21 to FR-27, FR-43 |
+
+### UC-05: Calculate and View GPA/CGPA
+
+| Field | Specification |
+|---|---|
+| **Primary actor** | Student (calculation is performed by the system) |
+| **Goal** | View semester GPA and cumulative GPA calculated from published academic results. |
+| **Preconditions** | Student is authenticated; relevant results have been published; grading scale and credit values are configured. |
+| **Trigger** | Student opens Academic Results or GPA Summary. |
+| **Main flow** | 1. Student selects a semester or cumulative summary.<br>2. System retrieves the student's published course results and credit values.<br>3. System maps grades to grade points using the configured scale.<br>4. System calculates semester GPA and/or CGPA according to the approved institutional formula.<br>5. System displays the values and the academic period covered. |
+| **Alternative flow** | A1. No published results exist for the selected period: system explains that no GPA is available yet.<br><br>A2. A required grade-point mapping or credit value is missing: system does not produce a misleading GPA and flags the record for authorized correction. |
+| **Postconditions** | The student sees a calculated GPA/CGPA based on available eligible published records. |
+| **Related requirements** | FR-27 to FR-31 |
