@@ -216,3 +216,16 @@ The following use cases provide the main behavioral descriptions for the system.
 | **Alternative flow** | A1. An offering is closed or inactive: system rejects that selection and explains why.<br>A2. Student is already registered: system prevents duplicate registration.<br>A3. Credit load exceeds the configured maximum: system rejects the change and displays the permitted limit and current total.<br>A4. Registration period is closed: system does not accept registration. |
 | **Postconditions** | Successful registrations are saved and visible in the student's registration summary; rejected selections do not change the registration. |
 | **Related requirements** | FR-09 to FR-14 |
+
+### UC-03: Enter and Submit Grades
+
+| Field | Specification |
+|---|---|
+| **Primary actor** | Instructor |
+| **Goal** | Record grades for students enrolled in an assigned course and submit the grade sheet. |
+| **Preconditions** | Instructor is authenticated; course offering is assigned to the instructor; grade-entry period is open. |
+| **Trigger** | Instructor opens a selected assigned course offering. |
+| **Main flow** | 1. System displays the enrolled student list.<br>2. Instructor enters the required marks/grades.<br>3. System validates each value against configured rules.<br>4. System identifies missing required entries.<br>5. Instructor corrects invalid or missing entries.<br>6. Instructor submits the completed grade sheet.<br>7. System records the submission and changes its status to Submitted.<br>8. System makes the submission available to the registrar for review. |
+| **Alternative flow** | A1. Instructor attempts to access a course not assigned to them: system denies access.<br><br>A2. A grade is outside the permitted range or format: system highlights the entry and requests correction.<br><br>A3. Required grades are missing: system prevents submission and identifies missing records.<br><br>A4. A technical failure occurs: system reports that submission was not completed and must not show a false Submitted status. |
+| **Postconditions** | A complete submission is stored with Submitted status, or the grade sheet remains unsubmitted for correction. |
+| **Related requirements** | FR-15 to FR-21 |
