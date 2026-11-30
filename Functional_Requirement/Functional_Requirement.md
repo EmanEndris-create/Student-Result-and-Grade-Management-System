@@ -272,3 +272,16 @@ The following use cases provide the main behavioral descriptions for the system.
 | **Postconditions** | A request is stored with a traceable status and decision history; the student can view their own request outcome. |
 | **Related requirements** | FR-35 to FR-40, FR-43 |
 >>>>>>> Stashed changes
+
+### UC-07: Generate Grade Report or Transcript
+
+| Field | Specification |
+|---|---|
+| **Primary actor** | Student or Registrar |
+| **Goal** | Produce a readable, printable record of published academic results. |
+| **Preconditions** | Student is authenticated, or registrar has authorized access; academic results exist. |
+| **Trigger** | Actor selects Generate Grade Report or Generate Transcript. |
+| **Main flow** | 1. Actor selects the student and, where relevant, academic period.<br>2. System retrieves eligible published results.<br>3. System prepares the report with student identification, course details, credits, grades, and GPA information available.<br>4. System displays a preview.<br>5. Actor prints or saves the print-friendly output. |
+| **Alternative flow** | A1. No published results exist: system informs the actor that there is no report data.<br><br>A2. Student attempts to access another student's report: system denies access.<br><br>A3. Registrar requests an unauthorized record: system denies access. |
+| **Postconditions** | A report is displayed in a print-friendly format; no unpublished result is exposed as official. |
+| **Related requirements** | FR-32 to FR-34 |
