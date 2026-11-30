@@ -255,3 +255,20 @@ The following use cases provide the main behavioral descriptions for the system.
 | **Alternative flow** | A1. No published results exist for the selected period: system explains that no GPA is available yet.<br><br>A2. A required grade-point mapping or credit value is missing: system does not produce a misleading GPA and flags the record for authorized correction. |
 | **Postconditions** | The student sees a calculated GPA/CGPA based on available eligible published records. |
 | **Related requirements** | FR-27 to FR-31 |
+<<<<<<< Updated upstream
+=======
+
+### UC-06: Request Re-evaluation
+
+| Field | Specification |
+|---|---|
+| **Primary actor** | Student |
+| **Supporting actor** | Department Head |
+| **Goal** | Ask for a review of a published course result and track the decision. |
+| **Preconditions** | Student is authenticated; the result is published; request is within the re-evaluation period defined by the institution. |
+| **Trigger** | Student selects Request Re-evaluation for an eligible result. |
+| **Main flow** | 1. System displays eligible published course results.<br>2. Student selects the course/result.<br>3. Student enters the reason.<br>4. System validates required information and eligibility.<br>5. System creates a uniquely identified request with Pending status.<br>6. System makes the request available to the department head.<br>7. Department head reviews the request and records an approval or rejection with an explanation.<br>8. System updates the request status.<br>9. Student views the decision and explanation. |
+| **Alternative flow** | A1. The selected result is not published or is outside the allowed request period: system rejects the request.<br><br>A2. Required reason is missing: system asks the student to complete it.<br><br>A3. A duplicate active request exists for the same result: system prevents duplicate submission or informs the student of the existing request.<br><br>A4. The department head has not yet decided: request remains Pending. |
+| **Postconditions** | A request is stored with a traceable status and decision history; the student can view their own request outcome. |
+| **Related requirements** | FR-35 to FR-40, FR-43 |
+>>>>>>> Stashed changes
