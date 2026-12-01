@@ -269,7 +269,6 @@ The following use cases provide the main behavioral descriptions for the system.
 | **Alternative flow** | A1. The selected result is not published or is outside the allowed request period: system rejects the request.<br><br>A2. Required reason is missing: system asks the student to complete it.<br><br>A3. A duplicate active request exists for the same result: system prevents duplicate submission or informs the student of the existing request.<br><br>A4. The department head has not yet decided: request remains Pending. |
 | **Postconditions** | A request is stored with a traceable status and decision history; the student can view their own request outcome. |
 | **Related requirements** | FR-35 to FR-40, FR-43 |
->>>>>>> Stashed changes
 
 ### UC-07: Generate Grade Report or Transcript
 
