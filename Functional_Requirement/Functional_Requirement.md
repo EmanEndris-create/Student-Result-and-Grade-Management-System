@@ -282,3 +282,33 @@ The following use cases provide the main behavioral descriptions for the system.
 | **Alternative flow** | A1. No published results exist: system informs the actor that there is no report data.<br><br>A2. Student attempts to access another student's report: system denies access.<br><br>A3. Registrar requests an unauthorized record: system denies access. |
 | **Postconditions** | A report is displayed in a print-friendly format; no unpublished result is exposed as official. |
 | **Related requirements** | FR-32 to FR-34 |
+
+## 7. Business Rules and Validation
+
+Business rules constrain how the system processes academic data. The proposal explicitly requires credit-load validation, valid grade ranges, pass/fail thresholds, and calculation based on a defined grading scale. The exact numerical policies are not included in the supplied project proposal; they must be obtained from the department or registrar before implementation.
+
+| Rule ID | Business rule |
+|---|---|
+| BR-01 | Only authenticated users may access protected functions. |
+| BR-02 | A user may perform only the operations permitted by the user's role. |
+| BR-03 | A student may view only their own academic results and transcript. |
+| BR-04 | An instructor may enter or submit grades only for course offerings assigned to that instructor. |
+| BR-05 | A student may register only during an open registration period and in an available course offering. |
+| BR-06 | A student must not be registered more than once in the same course offering. |
+| BR-07 | The sum of registered course credits must not exceed the maximum credit load configured for the relevant academic period. |
+| BR-08 | Grade values must follow the grading range and format configured by the institution. |
+| BR-09 | A grade sheet with missing required entries must not be submitted as complete. |
+| BR-10 | Only a registrar-authorized approval and publication makes a result official and visible to students. |
+| BR-11 | GPA and CGPA must be calculated using the applicable institutional grading scale, grade-point mapping, course credits, and CGPA policy. |
+| BR-12 | The system must not calculate or display an official GPA from incomplete or unpublished results as though it were final. |
+| BR-13 | A re-evaluation request must refer to an eligible published course result and include a reason. |
+| BR-14 | A re-evaluation request decision must be recorded with the decision-maker, status, and explanation. |
+| BR-15 | The system must preserve the relationship between student, course offering, registration, grade, and report records. |
+
+### 7.1 GPA/CGPA policy note
+
+The system must support the university's approved GPA/CGPA method. A commonly used weighted calculation may be expressed as GPA = sum(grade point × course credit) / sum(course credits), but the group must confirm the institution's official treatment of repeated courses, withdrawals, incomplete grades, pass/fail courses, exclusions, and rounding before implementing this formula. This expression is a design clarification, not a confirmed university policy.
+
+### 7.2 Grade scale note
+
+Do not hard-code a grading scale from the research papers. One supplied paper gives an example letter-grade scale for its own proposed quarterly system, but that is not evidence that Wollo University uses the same scale. The grade-to-point mapping, pass/fail threshold, minimum/maximum mark, and rounding rule must be confirmed by the registrar or the course instructor.
