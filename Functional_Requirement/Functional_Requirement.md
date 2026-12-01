@@ -255,8 +255,6 @@ The following use cases provide the main behavioral descriptions for the system.
 | **Alternative flow** | A1. No published results exist for the selected period: system explains that no GPA is available yet.<br><br>A2. A required grade-point mapping or credit value is missing: system does not produce a misleading GPA and flags the record for authorized correction. |
 | **Postconditions** | The student sees a calculated GPA/CGPA based on available eligible published records. |
 | **Related requirements** | FR-27 to FR-31 |
-<<<<<<< Updated upstream
-=======
 
 ### UC-06: Request Re-evaluation
 
