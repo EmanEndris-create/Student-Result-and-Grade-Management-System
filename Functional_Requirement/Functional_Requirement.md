@@ -312,3 +312,31 @@ The system must support the university's approved GPA/CGPA method. A commonly us
 ### 7.2 Grade scale note
 
 Do not hard-code a grading scale from the research papers. One supplied paper gives an example letter-grade scale for its own proposed quarterly system, but that is not evidence that Wollo University uses the same scale. The grade-to-point mapping, pass/fail threshold, minimum/maximum mark, and rounding rule must be confirmed by the registrar or the course instructor.
+
+## 8. Requirement Priorities and Traceability
+
+The priorities below are proposed for planning. They do not change the requirement statements. "Must" items are essential to the core workflow; "Should" items improve administration and reporting but can be scheduled after the main workflow if time is limited.
+
+| Priority | Requirement IDs | Reason |
+|---|---|---|
+| Must have | FR-01–FR-05 | Authentication and role-based access protect all system operations. |
+| Must have | FR-07–FR-14 | Course offering and registration functions implement the registration part of the proposal. |
+| Must have | FR-15–FR-27 | Grade entry, review, approval, publication, and student result viewing form the core result workflow. |
+| Must have | FR-28–FR-31 | GPA/CGPA calculation is an explicit project objective and functionality. |
+| Must have | FR-35–FR-40 | Re-evaluation request and review are listed in the proposal. |
+| Should have | FR-32–FR-34 | Printable grade reports and transcripts are explicit outputs; they can follow core result processing. |
+| Should have | FR-41–FR-43 | Department-level monitoring and traceability support oversight and accountability. |
+
+### 8.1 Traceability from proposal to requirements
+
+| Proposal objective / functionality | Covered by requirements |
+|---|---|
+| Automate course registration | FR-07–FR-14 |
+| Automate grade entry and submission | FR-15–FR-21 |
+| Result approval and publication | FR-22–FR-27 |
+| Semester GPA and CGPA computation | FR-28–FR-31 |
+| Grade report and transcript generation | FR-32–FR-34 |
+| Re-evaluation request and review | FR-35–FR-40 |
+| Role-based access | FR-01–FR-06 and FR-15, FR-27, FR-38 |
+| Academic performance monitoring | FR-41 |
+| Accuracy, validation, and consistent records | FR-18, FR-19, FR-42, BR-07–BR-15 |
