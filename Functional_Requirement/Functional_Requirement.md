@@ -340,3 +340,36 @@ The priorities below are proposed for planning. They do not change the requireme
 | Role-based access | FR-01–FR-06 and FR-15, FR-27, FR-38 |
 | Academic performance monitoring | FR-41 |
 | Accuracy, validation, and consistent records | FR-18, FR-19, FR-42, BR-07–BR-15 |
+
+## 9. Assumptions, Dependencies, and Open Decisions
+
+### 9.1 Assumptions used in this specification
+
+- The system is intended for a university department and uses the four actors listed in the group's proposal.
+- Each student has a unique institutional identity and each course offering can be identified within an academic semester.
+- Instructors are assigned to specific course offerings by an authorized academic administrator.
+- The registrar is responsible for course offering management, grade review, approval, and official result publication.
+- The department head is responsible for monitoring departmental performance and deciding re-evaluation requests, as stated in the proposal.
+- The institution has an approved grading scale, credit policy, maximum credit load, and re-evaluation policy that can be supplied to the system.
+- The initial implementation will be a Java application, developed in NetBeans and tested with JUnit 4, as stated in the group proposal.
+
+### 9.2 Decisions that must be confirmed
+
+| Open item | Question for the group / department | Why it matters |
+|---|---|---|
+| Maximum credit load | What is the maximum allowed credit load for each semester, and are exceptions permitted? | Required to implement FR-12 and BR-07. |
+| Grading scale | What mark ranges map to letter grades and grade points? | Required for FR-18, FR-28, GPA/CGPA. |
+| GPA/CGPA formula | What is the official formula, rounding precision, and repeat-course policy? | Required for FR-29 and FR-30. |
+| Assessment structure | Are instructors entering component marks (assignment, quiz, midterm, final) or a final course mark? What are the weights? | Defines the data captured in FR-17 and validation in FR-18. |
+| Registration eligibility | Are prerequisites, year/semester restrictions, or course retake rules enforced? | Could add validation to UC-02. |
+| Registration period | Who opens/closes registration and what are the exact dates? | Determines whether course registration is permitted. |
+| Grade correction | Can an instructor edit a submitted grade sheet, or must the registrar return it first? | Clarifies the grade-sheet state workflow. |
+| Publication scope | Are results published per course, per semester, or both? | Determines publication workflow and visibility. |
+| Re-evaluation period | How many days after publication may a student request re-evaluation? | Required to enforce eligibility in FR-35. |
+| Re-evaluation outcome | If a request is approved, who may change the grade and what additional approval is required? | The proposal assigns request approval to the department head but does not specify the grade-change workflow. |
+| Transcript authority | Is a student-generated transcript unofficial, while only registrar-generated copies are official? | Clarifies access and report labeling. |
+| Data retention | How long must academic records and decision histories be retained? | Affects record management and audit requirements. |
+
+### 9.3 Dependency
+
+The functional requirements depend on receiving accurate academic data and official policy values from the responsible university office. The system can be modeled with configurable values before those values are confirmed, but implementation and test cases for numeric boundaries must use the approved policies.
