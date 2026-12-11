@@ -373,3 +373,91 @@ The priorities below are proposed for planning. They do not change the requireme
 ### 9.3 Dependency
 
 The functional requirements depend on receiving accurate academic data and official policy values from the responsible university office. The system can be modeled with configurable values before those values are confirmed, but implementation and test cases for numeric boundaries must use the approved policies.
+
+## 10. Acceptance and Verification Guidance
+
+A requirement is acceptable when the group can demonstrate its expected behavior through a use-case walkthrough, a test case, or a JUnit test for the relevant business logic. The following examples provide a starting point for test design.
+
+| Requirement area | Example verification scenario | Expected result |
+|---|---|---|
+| Authentication / access | A student attempts to open a registrar-only grade approval function. | System denies access and does not expose registrar functions. |
+| Credit-load validation | A student selects courses whose combined credits exceed the configured maximum. | System rejects the registration change and displays a clear validation message. |
+| Duplicate registration | A student attempts to add the same course offering twice. | System prevents the duplicate registration. |
+| Grade validation | An instructor enters a mark below the minimum or above the maximum configured mark. | System rejects or flags the invalid value and does not accept it as valid. |
+| Grade submission | An instructor attempts to submit while a required student grade is missing. | System blocks submission and identifies missing entries. |
+| Approval / publication | Registrar tries to publish a grade sheet that has not been approved. | System prevents publication. |
+| Student result access | A student requests another student's published grade report. | System denies access. |
+| GPA calculation | Use a test dataset with known course credits and approved grade points. | Calculated GPA matches the expected result under the approved university formula. |
+| Re-evaluation | Student submits a request without a reason or for an ineligible result. | System rejects the incomplete/ineligible request. |
+| Report generation | Generate a transcript for a student with multiple published semesters. | Report includes only eligible published results and correct GPA details. |
+
+### 10.1 UML modeling
+
+- **Use Case Diagram:** include the four actors and the major use cases represented by UC-01 through UC-07. Show role-specific associations clearly.
+- **Activity Diagrams:** recommended candidates are Register for Courses, Enter and Submit Grades, Review/Approve/Publish Results, and Request Re-evaluation. These contain meaningful decisions and alternative flows.
+- **Sequence Diagrams:** model interactions among the actor, user interface/boundary, controller/service, and data access/entity objects. These are design-level participants; the current document does not prescribe class names.
+- **Class Diagram:** derive classes from the domain concepts in the requirements, such as `User`, `Student`, `Instructor`, `Registrar`, `DepartmentHead`, `Course`, `CourseOffering`, `Semester`, `Registration`, `Grade`, `GradeScale`, `ResultReport`, `Transcript`, and `ReEvaluationRequest`. Confirm the final classes as a group.
+
+### 10.2 JUnit test planning
+
+The purpose of Phase 5 is to demonstrate that the methods implemented by each group member during Phase 4 work correctly by writing and executing automated unit tests with JUnit 4. The tests must verify expected behavior for normal inputs and invalid or boundary conditions. Each member is responsible for testing the methods they personally implemented.
+
+#### 10.2.1 JUnit setup in NetBeans
+
+1. Select a class implemented by the group member in NetBeans.
+2. Choose `Tools > Create/Update Tests` (`Ctrl+Shift+U`).
+3. Select JUnit as the testing framework. NetBeans should generate the corresponding test class under Test Packages (the `/test` folder).
+4. Use JUnit 4. If the package `org.junit` cannot be found, add JUnit 4.x and Hamcrest 1.x through `Project Properties > Libraries`.
+
+The generated test class should correspond to the class being tested. Keep test code in the project's `/test` folder and keep production code in the appropriate source folder.
+
+#### 10.2.2 Test coverage and required test methods
+
+Each group member shall write at least three (3) test methods for the methods they implemented. For every tested method, include at least one normal case and at least one invalid or boundary case. The minimum of three test methods applies to each member; it is not a total of three tests for the entire group.
+
+- **Normal case:** provide valid input and verify that the method returns or produces the expected result.
+- **Invalid case:** provide input that violates a rule, such as an incorrect password, an invalid grade, or a registration request that exceeds the allowed credit load.
+- **Boundary case:** test a value at or near a permitted limit, such as zero days late, the maximum credit load, or the minimum/maximum valid mark.
+
+For this project, suitable test targets include credit-load validation, duplicate course registration prevention, grade-range validation, grade-sheet completeness, grade-point mapping, semester GPA and CGPA calculation, and re-evaluation eligibility. Select targets that match the actual methods implemented by each member; do not write tests for methods that do not exist in the implementation.
+
+#### 10.2.3 Assertions and expected exceptions
+
+Use JUnit assertions to compare actual behavior with the expected behavior. The course handout identifies `assertEquals`, `assertTrue`, `assertFalse`, and `assertNull` as suitable examples. Use `@Test(expected = ...)` when a method is expected to throw a specific exception for invalid input.
+
+- `assertEquals`: verify that an actual value equals the expected value.
+- `assertTrue` / `assertFalse`: verify that a condition is true or false.
+- `assertNull`: verify that a result is null when null is the expected outcome.
+- `@Test(expected = ...)`: verify that the method throws the expected exception.
+
+#### 10.2.4 Test independence and setup
+
+Tests must be independent. Each test should create the objects and test data it needs so that the result of one test does not depend on another test having run first. Use `@Before` for shared setup when appropriate. Avoid relying on test execution order or on data left behind by a previous test.
+
+#### 10.2.5 Run tests, correct defects, and merge
+
+1. Run the complete project test suite using `Run > Test Project` (`Alt+F6`).
+2. If a test fails, inspect the failure and correct the production code when the implementation is wrong. Change the test only when the test itself contains an incorrect expectation or setup.
+3. Run the tests again after fixing the defect. Continue until all tests pass.
+4. Follow the Phase 4 Git workflow: create and use your own branch, commit test classes with clear messages (for example, `"Add tests for calculateGPA"`), and open a Pull Request.
+5. The reviewer must run the tests before approving the Pull Request. A Pull Request with failing tests must not be merged.
+
+The final test classes must be committed under the `/test` folder of the repository, and every test must pass on the main branch.
+
+#### 10.2.6 Report deliverable
+
+Create a short report named `Phase_5_Report.md` in the `docs` folder of the repository. The report must include all of the following evidence:
+
+1. A screenshot of the NetBeans Test Results window showing that all tests pass.
+2. One bug discovered by a test, including the failing test method, the error message or failure output, and the commit that fixed the bug. If no defect is found during testing, do not invent one; report honestly what was observed and confirm this with the instructor.
+3. A table listing every group member and the test classes and test methods written by that member.
+
+The test report, test classes, and passing test results together provide evidence that the implemented methods were verified and that the group followed the required testing and collaboration workflow.
+
+## 11. References and Source Notes
+
+The requirements in this document are primarily derived from the group's project proposal and the two accessible research papers supplied with the request. The project proposal controls the system scope, named actors, principal functionalities, and course deliverables.
+
+1. Wollo University, Kombolcha Institute of Technology, Department of Software Engineering. *Software Engineering Tools and Practice (SEng5331) Project handout*. Six pages. Requirements-analysis phase specifies actors, user stories/use cases, one complete use-case diagram, and three to four activity and sequence diagram pairs.
+2. Kalbande, R. M., Jadhav, A., Dhekane, S., and Patil, P. (2025). "Student Grading System." *International Journal of Creative Research Thoughts (IJCRT)*, Vol. 13, Issue 5, May 2025. Used for supporting context on authentication, student records, assessment marks, automatic grade calculation, MySQL-backed records, and reports.
+3. Janakiraman, S., and Puttaraju, M. (2026). "Design and Development of a Web-Based Student Quarterly Grading Management System." *International Explore Journal of Computer Science and Applications*, Vol. 4, No. 2, March–April 2026, pp. 138–144. Used for supporting context on student/teacher/subject management, grade validation, centralized records, secure access, reports, and performance summaries.
