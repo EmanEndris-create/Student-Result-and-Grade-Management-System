@@ -31,7 +31,6 @@
 9. Assumptions, Dependencies, and Open Decisions
 10. Acceptance and Verification Guidance
 11. References and Source Notes
-12. Introduction and Purpose
 
 
 #### **1, Introduction and Purpose**
