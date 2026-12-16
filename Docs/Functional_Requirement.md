@@ -52,35 +52,35 @@ The requirements specify what the system shall do, not the internal Java classes
 
 ##### **2.1 In-scope capabilities**
 
-Authenticate system users and enforce role-based access for Student, Instructor, Registrar, and Department Head.
+Authenticate system users and enforce role-based access for Student, Instructor, Registrar, and Department Head.
 
-Maintain the academic information needed to identify students, courses, course offerings, instructors, and semesters.
+Maintain the academic information needed to identify students, courses, course offerings, instructors, and semesters.
 
-Allow eligible students to register for available course offerings and validate the permitted credit load.
+Allow eligible students to register for available course offerings and validate the permitted credit load.
 
-Allow instructors to enter, validate, and submit grades for students in courses assigned to them.
+Allow instructors to enter, validate, and submit grades for students in courses assigned to them.
 
-Allow the registrar to review submitted grades, return invalid or incomplete submissions for correction, approve results, and publish official results.
+Allow the registrar to review submitted grades, return invalid or incomplete submissions for correction, approve results, and publish official results.
 
-Calculate semester GPA and cumulative GPA (CGPA) using the grading scale and credit information configured for the relevant academic period.
+Calculate semester GPA and cumulative GPA (CGPA) using the grading scale and credit information configured for the relevant academic period.
 
-Allow students to view published grades, GPA/CGPA, grade reports, and available transcript information.
+Allow students to view published grades, GPA/CGPA, grade reports, and available transcript information.
 
-Allow students to submit re-evaluation requests and allow the department head to review and decide on those requests.
+Allow students to submit re-evaluation requests and allow the department head to review and decide on those requests.
 
-Generate printable grade reports and transcripts for authorized users.
+Generate printable grade reports and transcripts for authorized users.
 
-Allow authorized academic administrators to maintain course offerings and the academic configuration required by the above processes.
+Allow authorized academic administrators to maintain course offerings and the academic configuration required by the above processes.
 
 ##### **2.2 Out-of-scope for the initial version**
 
 
-Online tuition payment, scholarship processing, dormitory management, library services, and other student-service modules.
-Learning management functions such as uploading lecture notes, assignments, or conducting online examinations.
-Automatic prediction of future student performance using data mining or artificial intelligence. Such analysis appears in related research but is not included in the group's approved project proposal.
-Attendance tracking as a separate module. It is mentioned in one reference paper, but it is not listed in the group's project proposal or main functionalities.
-Direct integration with an external national student information system or payment gateway.
-Mobile applications and public web access. These may be considered future extensions, not required initial functions.
+Online tuition payment, scholarship processing, dormitory management, library services, and other student-service modules.
+Learning management functions such as uploading lecture notes, assignments, or conducting online examinations.
+Automatic prediction of future student performance using data mining or artificial intelligence. Such analysis appears in related research but is not included in the group's approved project proposal.
+Attendance tracking as a separate module. It is mentioned in one reference paper, but it is not listed in the group's project proposal or main functionalities.
+Direct integration with an external national student information system or payment gateway.
+Mobile applications and public web access. These may be considered future extensions, not required initial functions.
 
 ##### **2.3 System boundary**
 
@@ -97,7 +97,7 @@ An actor is a person or external system that interacts with the system to achiev
 |---|---|---|
 | Student | Register for courses; view published grades, GPA/CGPA, and transcript; submit and track a re-evaluation request. | May access only their own academic record and permitted registration functions. |
 | Instructor | View assigned course offerings and enrolled students; enter, validate, and submit grades for assigned courses. | May manage grades only for course offerings assigned to that instructor and while grade entry is open. |
-| Registrar | Manage course offerings; review grade submissions; approve and publish official results; generate official academic records. | May manage academic records and result publication according to registrar permissions. |
+| Registrar | Manage course offerings; configure the grading scale, credit limit, and academic rules; review grade submissions; approve and publish official results; generate official academic records. | May manage academic records, academic configuration, and result publication according to registrar permissions. |
 | Department Head | Monitor departmental academic performance; review re-evaluation requests and record decisions. | May view authorized departmental summaries and decide re-evaluation requests. |
 
 
@@ -107,7 +107,7 @@ An actor is a person or external system that interacts with the system to achiev
 
 · Instructor ↔ System: login, view assigned courses and class lists, enter grades, validate and submit grade sheets.
 
-· Registrar ↔ System: login, manage course offerings, review submissions, approve/return grades, publish results, generate official reports.
+· Registrar ↔ System: login, manage course offerings, configure academic rules, review submissions, approve/return grades, publish results, generate official reports.
 
 · Department Head ↔ System: login, monitor performance summaries, review re-evaluation requests, approve or reject requests.
 
@@ -135,6 +135,7 @@ The following user stories express requirements from each actor's perspective. E
 | US-16 | Department Head | Review a re-evaluation request and record a decision    | The request is handled through a traceable process.                       |
 | US-17 | Student         | View the status and outcome of my re-evaluation request | I know whether the request is pending, approved, or rejected.             |
 | US-18 | Department Head | View departmental academic performance summaries        | I can monitor student and course performance.                             |
+| US-19 | Registrar       | Configure the grading scale, credit limit, CGPA rules, and academic periods | Validation and GPA calculation follow official university policy. |
 
 # 5. Functional Requirements
 
@@ -146,7 +147,7 @@ The word "shall" indicates a mandatory system capability. Each requirement is in
 | FR-01 | User authentication | The system shall allow a registered user to log in using valid credentials. | All actors | US-01 |
 | FR-02 | Authentication validation | The system shall reject invalid login credentials and display a clear, non-revealing error message. | All actors | US-01 |
 | FR-03 | Role identification | The system shall identify the authenticated user's role and provide the corresponding role-specific functions. | All actors | US-01 |
-| FR-04 | Access control | The system shall prevent a user from viewing or modifying functions and records outside that user's assigned permissions. | All actors | US-01–US-18 |
+| FR-04 | Access control | The system shall prevent a user from viewing or modifying functions and records outside that user's assigned permissions. | All actors | US-01–US-19 |
 | FR-05 | Logout | The system shall allow an authenticated user to end the active session. | All actors | US-01 |
 | FR-06 | Student record retrieval | The system shall allow a student to view their own academic profile and registered-course information. | Student | US-02 |
 | FR-07 | Course offering management | The system shall allow the registrar to create, view, update, and deactivate course offerings for an academic semester. | Registrar | US-03 |
@@ -186,6 +187,9 @@ The word "shall" indicates a mandatory system capability. Each requirement is in
 | FR-41 | Academic performance monitoring | The system shall allow the department head to view academic performance summaries for authorized departmental courses and semesters. | Department Head | US-18 |
 | FR-42 | Record consistency | The system shall maintain consistent links between students, course offerings, registrations, grade records, and published reports. | System | US-02–US-18 |
 | FR-43 | Change traceability | The system shall retain the status and relevant history of grade submission, approval, publication, and re-evaluation decisions for accountability. | Registrar, Department Head | US-08–US-17 |
+| FR-44 | Grading scale configuration | The system shall allow the registrar to define and update the grading scale for an academic period, including mark ranges, letter grades, grade points, and the pass/fail threshold. | Registrar | US-19 |
+| FR-45 | Credit and CGPA policy configuration | The system shall allow the registrar to configure the maximum credit load and the CGPA policy parameters (such as rounding and repeated-course treatment) for an academic period. | Registrar | US-19 |
+| FR-46 | Academic period configuration | The system shall allow an authorized user to configure the registration, grade-entry, and re-evaluation periods. The user who controls these periods is to be confirmed (see Section 9.2). | Registrar (to be confirmed) | US-19 |
 
 # 6. Detailed Use Case Specifications
 
@@ -283,6 +287,19 @@ The following use cases provide the main behavioral descriptions for the system.
 | **Postconditions** | A report is displayed in a print-friendly format; no unpublished result is exposed as official. |
 | **Related requirements** | FR-32 to FR-34 |
 
+### UC-08: Configure Academic Rules
+
+| Field | Specification |
+|---|---|
+| **Primary actor** | Registrar |
+| **Goal** | Maintain the grading scale, credit limit, and CGPA parameters used by validation and GPA calculation. |
+| **Preconditions** | Registrar is authenticated and has configuration permission. |
+| **Trigger** | Registrar opens Academic Configuration. |
+| **Main flow** | 1. System displays the current settings for the selected academic period.<br>2. Registrar selects an item to edit.<br>3. Registrar enters the new values.<br>4. System validates the values.<br>5. Registrar confirms the change.<br>6. System saves the settings and records who made the change and when.<br>7. System displays the updated configuration. |
+| **Alternative flow** | A1. Mark ranges overlap or leave gaps, or a value is non-numeric: system rejects the change and highlights the problem.<br><br>A2. The change would affect results that are already published: handling is a policy decision to be confirmed (see Section 9.2). |
+| **Postconditions** | The new configuration is stored and applies to later validation and calculation. |
+| **Related requirements** | FR-12, FR-18, FR-28 to FR-30, FR-43 to FR-46 |
+
 ## 7. Business Rules and Validation
 
 Business rules constrain how the system processes academic data. The proposal explicitly requires credit-load validation, valid grade ranges, pass/fail thresholds, and calculation based on a defined grading scale. The exact numerical policies are not included in the supplied project proposal; they must be obtained from the department or registrar before implementation.
@@ -304,6 +321,7 @@ Business rules constrain how the system processes academic data. The proposal ex
 | BR-13 | A re-evaluation request must refer to an eligible published course result and include a reason. |
 | BR-14 | A re-evaluation request decision must be recorded with the decision-maker, status, and explanation. |
 | BR-15 | The system must preserve the relationship between student, course offering, registration, grade, and report records. |
+| BR-16 | Changes to the grading or credit configuration must be recorded with the user and time of the change, and must apply by academic period. |
 
 ### 7.1 GPA/CGPA policy note
 
@@ -322,10 +340,11 @@ The priorities below are proposed for planning. They do not change the requireme
 | Must have | FR-01–FR-05 | Authentication and role-based access protect all system operations. |
 | Must have | FR-07–FR-14 | Course offering and registration functions implement the registration part of the proposal. |
 | Must have | FR-15–FR-27 | Grade entry, review, approval, publication, and student result viewing form the core result workflow. |
-| Must have | FR-28–FR-31 | GPA/CGPA calculation is an explicit project objective and functionality. |
+| Must have | FR-28–FR-31, FR-44–FR-45 | GPA/CGPA calculation is an explicit project objective and functionality; it depends on a configurable grading scale, credit limit, and CGPA policy. |
 | Must have | FR-35–FR-40 | Re-evaluation request and review are listed in the proposal. |
 | Should have | FR-32–FR-34 | Printable grade reports and transcripts are explicit outputs; they can follow core result processing. |
 | Should have | FR-41–FR-43 | Department-level monitoring and traceability support oversight and accountability. |
+| Should have | FR-46 | Configurable registration, grade-entry, and re-evaluation periods support the "period is open" preconditions; fixed periods can be used until the owner of these periods is confirmed. |
 
 ### 8.1 Traceability from proposal to requirements
 
@@ -335,11 +354,12 @@ The priorities below are proposed for planning. They do not change the requireme
 | Automate grade entry and submission | FR-15–FR-21 |
 | Result approval and publication | FR-22–FR-27 |
 | Semester GPA and CGPA computation | FR-28–FR-31 |
+| Configurable grading scale, credit limit, and academic policies | FR-44–FR-46 |
 | Grade report and transcript generation | FR-32–FR-34 |
 | Re-evaluation request and review | FR-35–FR-40 |
 | Role-based access | FR-01–FR-06 and FR-15, FR-27, FR-38 |
 | Academic performance monitoring | FR-41 |
-| Accuracy, validation, and consistent records | FR-18, FR-19, FR-42, BR-07–BR-15 |
+| Accuracy, validation, and consistent records | FR-18, FR-19, FR-42, BR-07–BR-16 |
 
 ## 9. Assumptions, Dependencies, and Open Decisions
 
@@ -357,16 +377,17 @@ The priorities below are proposed for planning. They do not change the requireme
 
 | Open item | Question for the group / department | Why it matters |
 |---|---|---|
-| Maximum credit load | What is the maximum allowed credit load for each semester, and are exceptions permitted? | Required to implement FR-12 and BR-07. |
-| Grading scale | What mark ranges map to letter grades and grade points? | Required for FR-18, FR-28, GPA/CGPA. |
-| GPA/CGPA formula | What is the official formula, rounding precision, and repeat-course policy? | Required for FR-29 and FR-30. |
+| Maximum credit load | What is the maximum allowed credit load for each semester, and are exceptions permitted? | Required to implement FR-12, FR-45, and BR-07. |
+| Grading scale | What mark ranges map to letter grades and grade points? | Required for FR-18, FR-28, FR-44, GPA/CGPA. |
+| GPA/CGPA formula | What is the official formula, rounding precision, and repeat-course policy? | Required for FR-29, FR-30, and FR-45. |
 | Assessment structure | Are instructors entering component marks (assignment, quiz, midterm, final) or a final course mark? What are the weights? | Defines the data captured in FR-17 and validation in FR-18. |
 | Registration eligibility | Are prerequisites, year/semester restrictions, or course retake rules enforced? | Could add validation to UC-02. |
-| Registration period | Who opens/closes registration and what are the exact dates? | Determines whether course registration is permitted. |
+| Registration period | Who opens/closes registration and what are the exact dates? | Determines whether course registration is permitted; also decides who controls FR-46. |
 | Grade correction | Can an instructor edit a submitted grade sheet, or must the registrar return it first? | Clarifies the grade-sheet state workflow. |
 | Publication scope | Are results published per course, per semester, or both? | Determines publication workflow and visibility. |
-| Re-evaluation period | How many days after publication may a student request re-evaluation? | Required to enforce eligibility in FR-35. |
+| Re-evaluation period | How many days after publication may a student request re-evaluation? | Required to enforce eligibility in FR-35 and to configure FR-46. |
 | Re-evaluation outcome | If a request is approved, who may change the grade and what additional approval is required? | The proposal assigns request approval to the department head but does not specify the grade-change workflow. |
+| Configuration changes after publication | May the grading or credit configuration be changed after results are published, and how are existing results handled? | Affects UC-08 (A2), FR-44, FR-45, and BR-16. |
 | Transcript authority | Is a student-generated transcript unofficial, while only registrar-generated copies are official? | Clarifies access and report labeling. |
 | Data retention | How long must academic records and decision histories be retained? | Affects record management and audit requirements. |
 
@@ -390,10 +411,11 @@ A requirement is acceptable when the group can demonstrate its expected behavior
 | GPA calculation | Use a test dataset with known course credits and approved grade points. | Calculated GPA matches the expected result under the approved university formula. |
 | Re-evaluation | Student submits a request without a reason or for an ineligible result. | System rejects the incomplete/ineligible request. |
 | Report generation | Generate a transcript for a student with multiple published semesters. | Report includes only eligible published results and correct GPA details. |
+| Academic configuration | Registrar saves a grading scale whose mark ranges overlap or leave gaps. | System rejects the change, highlights the problem, and keeps the previous configuration. |
 
 ### 10.1 UML modeling
 
-- **Use Case Diagram:** include the four actors and the major use cases represented by UC-01 through UC-07. Show role-specific associations clearly.
+- **Use Case Diagram:** include the four actors and the major use cases represented by UC-01 through UC-08. Show role-specific associations clearly.
 - **Activity Diagrams:** recommended candidates are Register for Courses, Enter and Submit Grades, Review/Approve/Publish Results, and Request Re-evaluation. These contain meaningful decisions and alternative flows.
 - **Sequence Diagrams:** model interactions among the actor, user interface/boundary, controller/service, and data access/entity objects. These are design-level participants; the current document does not prescribe class names.
 - **Class Diagram:** derive classes from the domain concepts in the requirements, such as `User`, `Student`, `Instructor`, `Registrar`, `DepartmentHead`, `Course`, `CourseOffering`, `Semester`, `Registration`, `Grade`, `GradeScale`, `ResultReport`, `Transcript`, and `ReEvaluationRequest`. Confirm the final classes as a group.
